@@ -1,6 +1,6 @@
 {
   "name": "choropleth-chart-uic",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "private": false,
   "description": "D3 Choropleth Map for UI Builder",
   "keywords": ["ServiceNow", "Next Experience UI Component", "choropleth-chart-uic"],

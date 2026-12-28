@@ -186,7 +186,7 @@ export function drawChart(container, props, dispatch) {
 
 	// ----- normalize look-and-feel props -----
 	const mapMode = props.mapMode === 'symbol' ? 'symbol' : 'choropleth';
-	const projectionName = PROJECTIONS[props.projection] ? props.projection : 'albersUsa';
+	const projectionName = PROJECTIONS[props.mapProjection] ? props.mapProjection : 'albersUsa';
 
 	const colorScaleType = ['sequential', 'diverging', 'quantize'].indexOf(props.colorScaleType) > -1 ? props.colorScaleType : 'sequential';
 	// valueColorScheme wins when set; blank inherits the universal colorScheme
@@ -200,20 +200,20 @@ export function drawChart(container, props, dispatch) {
 	const quantizeSteps = Math.max(2, Math.round(num(props.quantizeSteps, 5)));
 
 	const noDataColor = props.noDataColor || '#f3f4f6';
-	const landColor = props.landColor || '#e5e7eb';
-	const borderStroke = props.borderStroke || '#ffffff';
-	const borderStrokeWidth = Math.max(0, num(props.borderStrokeWidth, 0.75));
+	const landColor = props.staticColor || '#e5e7eb';
+	const borderStroke = props.nodeStroke || '#ffffff';
+	const borderStrokeWidth = Math.max(0, num(props.nodeStrokeWidth, 0.75));
 
 	const symbolColor = props.symbolColor || '#2E93fA';
 	const symbolOpacity = Math.max(0, Math.min(1, num(props.symbolOpacity, 0.75)));
 	const symbolMinRadius = Math.max(0, num(props.symbolMinRadius, 3));
 	const symbolMaxRadius = Math.max(symbolMinRadius, num(props.symbolMaxRadius, 26));
 
-	const showLabels = props.showLabels === true;
+	const showLabels = props.showDataLabels === true;
 	const labelContent = ['name', 'value', 'both'].indexOf(props.labelContent) > -1 ? props.labelContent : 'name';
 	const labelField = isBlank(props.labelField) ? 'name' : String(props.labelField);
-	const labelFontSize = num(props.labelFontSize, 10);
-	const labelColor = props.labelColor || ''; // blank -> per-region auto contrast
+	const labelFontSize = num(props.dataLabelFontSize, 10);
+	const labelColor = props.dataLabelColor || ''; // blank -> per-region auto contrast
 
 	const titleFontSize = num(props.titleFontSize, 18);
 	const axisFontSize = num(props.axisFontSize, 12);
@@ -228,7 +228,7 @@ export function drawChart(container, props, dispatch) {
 	const hoverDimOthers = props.hoverDimOthers === true;
 
 	const dropShadow = props.dropShadow !== false;
-	const shadowBlur = Math.max(0, num(props.shadowBlur, 4));
+	const shadowBlur = Math.max(0, num(props.blurAmountPx, 4));
 
 	const enableZoom = props.enableZoom !== false;
 	const minZoom = Math.max(0.05, num(props.minZoom, 0.25));
@@ -246,12 +246,12 @@ export function drawChart(container, props, dispatch) {
 	const axisColor = props.axisColor || '#6b7280';
 	const axisTextColor = props.axisTextColor || '#6b7280';
 	const backgroundColor = props.backgroundColor || 'transparent';
-	const fontFamily = props.fontFamily || 'inherit';
+	const fontFamily = props.chartFontFamily || 'inherit';
 	const axisFontFamily = props.axisFontFamily || fontFamily;
 	const chartTitle = props.chartTitle || '';
 	const titleColor = props.titleColor || '#374151';
 
-	const showTooltip = props.showTooltip !== false;
+	const showTooltip = props.tooltipShow !== false;
 	const tooltipTemplate = isBlank(props.tooltipTemplate)
 		? '{swatch}<strong>{name}</strong><br/>{formattedValue}'
 		: props.tooltipTemplate;
@@ -265,7 +265,7 @@ export function drawChart(container, props, dispatch) {
 		try { return format(spec); } catch (e) { return (n) => `${n}`; }
 	};
 	const valueFmt = makeFmt(props.colorLegendFormat);
-	const labelValueFmt = isBlank(props.labelValueFormat) ? valueFmt : makeFmt(props.labelValueFormat);
+	const labelValueFmt = isBlank(props.dataLabelFormat) ? valueFmt : makeFmt(props.dataLabelFormat);
 
 	// ----- value domain (drives the color / size scale) -----
 	const finite = features.map((f) => f.__value).filter((v) => Number.isFinite(v));
@@ -346,7 +346,7 @@ export function drawChart(container, props, dispatch) {
 	// ----- height: fixed px, or derived from the map's aspect at this width -----
 	const heightMode = props.heightMode === 'fixed' ? 'fixed' : 'aspect';
 	const projection = PROJECTIONS[projectionName]();
-	let height = Math.max(120, num(props.chartHeight, 420));
+	let height = Math.max(120, num(props.height, 420));
 	if (heightMode === 'aspect' && features.length) {
 		try {
 			// fit to width, then read the projected bounds to get the natural height
@@ -386,7 +386,7 @@ export function drawChart(container, props, dispatch) {
 			.attr('dx', 0)
 			.attr('dy', 1)
 			.attr('stdDeviation', shadowBlur)
-			.attr('flood-color', props.shadowColor || 'rgba(0,0,0,0.25)');
+			.attr('flood-color', props.dropShadowColor || 'rgba(0,0,0,0.25)');
 	}
 
 	// ----- title -----

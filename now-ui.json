@@ -1,6 +1,6 @@
 {
   "components": {
-    "x-2114311-choropleth-chart-uic": {
+    "x-1295779-choropleth-chart-uic": {
       "innerComponents": [],
       "uiBuilder": {
         "associatedTypes": ["global.core", "global.landing-page"],
@@ -86,7 +86,7 @@
           "defaultValue": 0
         },
         {
-          "name": "chartHeight",
+          "name": "height",
           "label": "Display · Chart height (px)",
           "description": "Height of the map in pixels. With Height sizing set to 'Match map aspect' this acts as a minimum; with 'Fixed height' it is the exact height.",
           "fieldType": "number",
@@ -107,7 +107,7 @@
           }
         },
         {
-          "name": "fontFamily",
+          "name": "chartFontFamily",
           "label": "Display · Base font family",
           "description": "CSS font-family for map text that does not have its own family set. Blank = inherit from the page.",
           "fieldType": "string",
@@ -207,21 +207,21 @@
           "defaultValue": true
         },
         {
-          "name": "shadowColor",
+          "name": "dropShadowColor",
           "label": "Drop shadow · Shadow color (when drop shadow on)",
           "description": "Color of the region drop shadow (supports rgba).",
           "fieldType": "string",
           "defaultValue": "rgba(0,0,0,0.25)"
         },
         {
-          "name": "shadowBlur",
+          "name": "blurAmountPx",
           "label": "Drop shadow · Shadow blur (when drop shadow on)",
           "description": "Blur radius of the drop shadow, in pixels.",
           "fieldType": "number",
           "defaultValue": 4
         },
         {
-          "name": "projection",
+          "name": "mapProjection",
           "label": "Map · Projection",
           "description": "Geographic projection used to draw the regions. Albers USA suits US-state maps (it composites Alaska/Hawaii and has no rotation). Mercator / Equal Earth / Natural Earth / Orthographic suit world or regional maps. The projection is auto-fit to your data extent.",
           "fieldType": "choice",
@@ -547,21 +547,21 @@
           "defaultValue": "#f3f4f6"
         },
         {
-          "name": "landColor",
+          "name": "staticColor",
           "label": "Regions · Land color (symbol mode)",
           "description": "Flat base fill for all regions when Display mode = Symbol.",
           "fieldType": "string",
           "defaultValue": "#e5e7eb"
         },
         {
-          "name": "borderStroke",
+          "name": "nodeStroke",
           "label": "Regions · Border color",
           "description": "Stroke color drawn between regions. Blank = no border.",
           "fieldType": "string",
           "defaultValue": "#ffffff"
         },
         {
-          "name": "borderStrokeWidth",
+          "name": "nodeStrokeWidth",
           "label": "Regions · Border width (px)",
           "description": "Width of the region borders, in pixels. 0 = no border.",
           "fieldType": "number",
@@ -596,7 +596,7 @@
           "defaultValue": 26
         },
         {
-          "name": "showLabels",
+          "name": "showDataLabels",
           "label": "Labels · Show region labels",
           "description": "Draw a label at each region's centroid. Labels on regions too small to fit text are skipped automatically.",
           "fieldType": "boolean",
@@ -625,21 +625,21 @@
           "defaultValue": "name"
         },
         {
-          "name": "labelFontSize",
+          "name": "dataLabelFontSize",
           "label": "Labels · Font size (px)",
           "description": "Font size of the region labels, in pixels.",
           "fieldType": "number",
           "defaultValue": 10
         },
         {
-          "name": "labelColor",
+          "name": "dataLabelColor",
           "label": "Labels · Color",
           "description": "Text color of the region labels. Leave blank for automatic black/white contrast against each region's fill.",
           "fieldType": "string",
           "defaultValue": "#374151"
         },
         {
-          "name": "labelValueFormat",
+          "name": "dataLabelFormat",
           "label": "Labels · Value format",
           "description": "d3-format spec for the value shown in region labels (e.g. .0f, .1s). Blank falls back to the color legend's Tick format.",
           "fieldType": "string",
@@ -738,7 +738,7 @@
           "defaultValue": ""
         },
         {
-          "name": "showTooltip",
+          "name": "tooltipShow",
           "label": "Tooltip · Show tooltip",
           "description": "Show a hover tooltip over each region / symbol.",
           "fieldType": "boolean",
@@ -778,6 +778,12 @@
           "description": "Tooltip font size, in pixels.",
           "fieldType": "number",
           "defaultValue": 12
+        },
+        {
+          "name": "displayConfig",
+          "label": "Data · Display config (Metrics Portal)",
+          "description": "Metrics Portal: the whole visualization configuration as ONE JSON object — the `display_config` returned by the Metrics Portal REST API. When this is non-empty it TAKES OVER: every individual property above is ignored, and any setting it does not specify falls back to that property's default (not to whatever is set in this panel). Leave it empty ({}) — the normal case in UI Builder — and the individual properties apply as usual. Keys are the ServiceNow column names in snake_case, e.g. {\"show_legend\": true, \"legend_position\": \"right\"}; camelCase keys also work. Chart data is never read from here — bind it to the data property instead.",
+          "fieldType": "json"
         }
       ],
       "actions": [
@@ -840,5 +846,5 @@
       ]
     }
   },
-  "scopeName": "x_2114311_chor_0"
+  "scopeName": "x_1295779_chor_0"
 }

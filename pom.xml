@@ -9,7 +9,7 @@
     </parent>
     <artifactId>choropleth-chart-uic</artifactId>
     <description>D3 Choropleth Map for UI Builder</description>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>0.0.2-SNAPSHOT</version>
     <packaging>pom</packaging>
     <properties>
         <plugin.dir>com.choropleth_chart_uic</plugin.dir>
